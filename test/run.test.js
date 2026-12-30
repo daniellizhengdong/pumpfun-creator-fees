@@ -59,3 +59,9 @@ test('a bad address fails before any request', async () => {
   await assert.rejects(run({ ...cases[0].args, _: ['not-an-address', ...cases[0].args._.slice(1)] }), (e) => e.code === 'bad_address');
   assert.equal(calls.length, 0);
 });
+
+test('conflicting --json and --csv flags fail before any request', async () => {
+  calls = [];
+  await assert.rejects(run({ ...cases[0].args, json: true, csv: true }), /Cannot use --json and --csv together/);
+  assert.equal(calls.length, 0);
+});
